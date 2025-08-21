@@ -2,8 +2,10 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Mapa da Jornada do Concurseiro de TI | Marco A. Siqueira</title>
+    <title>Simuladão Interativo de TI | Marco A. Siqueira</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="100 Questões no Estilo CESPE – Gabarito Comentado e Dicas por Banca">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -20,311 +22,206 @@
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1200px;
             margin: 0 auto;
+            text-align: center;
+            padding: 40px 20px;
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
             border-radius: 15px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 30px;
-            text-align: center;
         }
 
-        header {
-            margin-bottom: 30px;
-        }
-
-        h1 {
-            font-size: 2.5em;
+        /* Logo */
+        .logo {
+            font-size: 2.8em;
+            font-weight: bold;
             color: #ffd700;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+            letter-spacing: 1px;
             margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
 
+        .logo span {
+            color: #fff;
+        }
+
+        .logo i {
+            font-size: 1.4em;
+            color: #e74c3c;
+        }
+
+        /* Subtítulo */
         .subtitle {
-            font-size: 1.1em;
+            font-size: 1.2em;
             color: #e0e0e0;
+            margin-bottom: 30px;
+            line-height: 1.6;
         }
 
-        .intro {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 20px;
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        /* Lead Magnet */
+        .lead-magnet {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
             border-radius: 12px;
             margin: 30px 0;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            text-align: left;
-            font-size: 0.98em;
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
-        .question {
-            display: none;
-            margin: 30px 0;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+        .lead-magnet h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: #ffd700;
         }
 
-        .question.active {
-            display: block;
-            animation: fadeIn 0.5s;
+        .lead-magnet p {
+            margin-bottom: 15px;
+            color: #ddd;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .options {
-            margin: 20px 0;
-        }
-
-        .option {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            text-align: left;
-            font-size: 1.1em;
-        }
-
-        .option:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateX(5px);
-        }
-
-        button {
+        .btn-download {
+            display: inline-block;
             background: #ffd700;
             color: #1a2a6c;
-            border: none;
-            padding: 12px 30px;
-            font-size: 1.1em;
+            padding: 12px 25px;
             border-radius: 50px;
-            cursor: pointer;
-            margin: 10px;
+            text-decoration: none;
             font-weight: bold;
+            font-size: 1.1em;
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
             transition: all 0.3s;
+            width: 100%;
+            max-width: 400px;
         }
 
-        button:hover {
+        .btn-download:hover {
             background: #ffed47;
             transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
         }
 
-        .result {
-            display: none;
-            padding: 30px;
-            background: rgba(255, 255, 255, 0.15);
+        /* Disciplinas */
+        .disciplinas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .disciplina {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
             border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            text-align: center;
-            margin-top: 20px;
-            animation: popIn 0.6s;
-        }
-
-        @keyframes popIn {
-            0% { transform: scale(0.8); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        .result h2 {
-            color: #ffd700;
-            margin-bottom: 15px;
-        }
-
-        .result p {
-            line-height: 1.7;
-            margin-bottom: 15px;
-        }
-
-        .share {
-            margin: 20px 0;
-        }
-
-        .btn-share {
-            display: inline-block;
-            background: #007bff;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             text-decoration: none;
-            margin: 5px;
-            font-weight: bold;
+            color: #fff;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1.1em;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
         }
 
+        .disciplina:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Rodapé */
         .footer {
-            margin-top: 50px;
-            color: #ccc;
             font-size: 0.9em;
+            color: #ccc;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .footer a {
+            color: #ffd700;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.2em;
+            }
+            .subtitle {
+                font-size: 1em;
+            }
+            .btn-download {
+                font-size: 1em;
+                padding: 10px 20px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>🗺️ Mapa da Jornada do Concurseiro de TI</h1>
-            <p class="subtitle">Descubra em qual estágio da aprovação você está</p>
-        </header>
-
-        <div class="intro">
-            <p><strong>Você já parou para pensar por que alguns concurseiros evoluem rápido e outros ficam estagnados?</strong></p>
-            <p>Existem <strong>7 estágios da jornada</strong>. A maioria nem chega ao 3º. Você está no 4º? 5º? Ou ainda no 1º?</p>
-            <p>Responda 5 perguntas e descubra onde você está — e o que precisa fazer para avançar.</p>
+        <!-- Logo -->
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> marcoa <span>Estudando T.I</span>
         </div>
 
-        <!-- Pergunta 1 -->
-        <div id="q1" class="question active">
-            <h3>1. Como você organiza seu estudo?</h3>
-            <div class="options">
-                <div class="option" onclick="selectOption('q1', 'iniciante')">Não tenho rotina. Estudo quando dá.</div>
-                <div class="option" onclick="selectOption('q1', 'estudante')">Tenho um cronograma, mas nem sempre sigo.</div>
-                <div class="option" onclick="selectOption('q1', 'revisor')">Sigo um plano rigoroso e reviso meus erros.</div>
-                <div class="option" onclick="selectOption('q1', 'simulado')">Faço simulados semanais e analiso cada erro.</div>
-            </div>
-            <button onclick="nextQuestion(1)">Próxima</button>
+        <!-- Subtítulo -->
+        <p class="subtitle">
+            100 Questões no Estilo CESPE – Gabarito Comentado e Dicas por Banca<br>
+            <i class="fas fa-lightbulb"></i> Cada disciplina tem <span class="highlight">comentários técnicos</span> e <span class="highlight">dicas estratégicas</span>.
+        </p>
+
+        <!-- Lead Magnet com Download Direto -->
+        <div class="lead-magnet">
+            <h3>📚 Segredos das Bancas</h3>
+            <p><strong>Os 50 Erros Gramaticais Mais Cobrados</strong><br>e <strong>20 Estruturas de Texto mais Cobradas</strong></p>
+            <a href="https://github.com/maureliosiqueira/Simuladão-Interativo/raw/main/Segredos_das_Bancas.pdf" 
+               class="btn-download" 
+               download="Segredos_das_Bancas.pdf">
+               📥 Segredos das Bancas
+            </a>
+            <p style="color: #ccc; font-size: 0.9em; margin-top: 10px;">
+                Arquivo PDF direto – sem cadastro
+            </p>
         </div>
 
-        <!-- Pergunta 2 -->
-        <div id="q2" class="question">
-            <h3>2. Quando você erra uma questão, o que faz?</h3>
-            <div class="options">
-                <div class="option" onclick="selectOption('q2', 'iniciante')">Passo para a próxima.</div>
-                <div class="option" onclick="selectOption('q2', 'estudante')">Anoto o erro e tento entender.</div>
-                <div class="option" onclick="selectOption('q2', 'revisor')">Anoto, reviso e crio um resumo do erro.</div>
-                <div class="option" onclick="selectOption('q2', 'corretor')">Penso: "Se eu fosse da banca, como eu teria feito essa questão?"</div>
-            </div>
-            <button onclick="nextQuestion(2)">Próxima</button>
+        <!-- Disciplinas -->
+        <div class="disciplinas">
+            <a href="disciplinas/arquitetura/index.html" class="disciplina">Arquitetura de Software</a>
+            <a href="disciplinas/engenharia-software/index.html" class="disciplina">Engenharia de Software</a>
+            <a href="disciplinas/banco-de-dados/index.html" class="disciplina">Banco de Dados</a>
+            <a href="disciplinas/redes/index.html" class="disciplina">Redes de Computadores</a>
+            <a href="disciplinas/governanca/index.html" class="disciplina">Governança de TI</a>
+            <a href="disciplinas/metodologias-agil/index.html" class="disciplina">Metodologias Ágeis</a>
+            <a href="disciplinas/devops/index.html" class="disciplina">DevOps</a>
+            <a href="disciplinas/cloud-computing/index.html" class="disciplina">Cloud Computing</a>
+            <a href="disciplinas/programacao/index.html" class="disciplina">Programação</a>
+            <a href="disciplinas/sistemas-operacionais/index.html" class="disciplina">Sistemas Operacionais</a>
+            <a href="disciplinas/seguranca/index.html" class="disciplina">Segurança da Informação</a>
+            <a href="disciplinas/lgpd-etica/index.html" class="disciplina">LGPD e Ética</a>
+            <a href="tribunal-de-recursos/index.html" class="disciplina">Tribunal de Recursos</a>
+            <a href="mapa-da-jornada/index.html" class="disciplina">Mapa da Jornada</a>
         </div>
 
-        <!-- Pergunta 3 -->
-        <div id="q3" class="question">
-            <h3>3. Qual é sua relação com os gabaritos?</h3>
-            <div class="options">
-                <div class="option" onclick="selectOption('q3', 'iniciante')">Confio cegamente.</div>
-                <div class="option" onclick="selectOption('q3', 'estudante')">Confio, mas fico com dúvida às vezes.</div>
-                <div class="option" onclick="selectOption('q3', 'revisor')">Reviso com calma e anoto padrões.</div>
-                <div class="option" onclick="selectOption('q3', 'especialista')">Penso em como recorrer se achar que está errado.</div>
-            </div>
-            <button onclick="nextQuestion(3)">Próxima</button>
-        </div>
-
-        <!-- Pergunta 4 -->
-        <div id="q4" class="question">
-            <h3>4. Como você se sente antes de uma prova?</h3>
-            <div class="options">
-                <div class="option" onclick="selectOption('q4', 'iniciante')">Ansioso, com medo de não saber nada.</div>
-                <div class="option" onclick="selectOption('q4', 'estudante')">Confio em parte, mas tem medo de surpresas.</div>
-                <div class="option" onclick="selectOption('q4', 'simulado')">Calmamente nervoso. Já fiz várias provas simuladas.</div>
-                <div class="option" onclick="selectOption('q4', 'especialista')">Pronto. Sei onde posso errar e como evitar.</div>
-            </div>
-            <button onclick="nextQuestion(4)">Próxima</button>
-        </div>
-
-        <!-- Pergunta 5 -->
-        <div id="q5" class="question">
-            <h3>5. Qual é seu maior foco agora?</h3>
-            <div class="options">
-                <div class="option" onclick="selectOption('q5', 'iniciante')">Começar a estudar.</div>
-                <div class="option" onclick="selectOption('q5', 'estudante')">Aprender o conteúdo.</div>
-                <div class="option" onclick="selectOption('q5', 'revisor')">Revisar e consolidar.</div>
-                <div class="option" onclick="selectOption('q5', 'aprovado')">Esperar a homologação do edital.</div>
-            </div>
-            <button onclick="showResult()">Ver Resultado</button>
-        </div>
-
-        <!-- Resultado -->
-        <div id="result" class="result">
-            <h2 id="resultTitle">Você está no Estágio:</h2>
-            <p id="resultDesc"></p>
-            <div class="share">
-                <p>Compartilhe seu resultado:</p>
-                <a href="#" id="shareTwitter" class="btn-share" target="_blank">🐦 Twitter/X</a>
-                <a href="#" id="shareLinkedIn" class="btn-share" target="_blank">💼 LinkedIn</a>
-            </div>
-            <a href="../../index.html" class="btn-share">↩️ Voltar ao Menu</a>
-        </div>
-
+        <!-- Rodapé -->
         <div class="footer">
-            © 2025 | Marco Aurélio Siqueira | Mapa da Jornada do Concurseiro de TI
+            © 2025 | Marco Aurélio Siqueira | 
+            <a href="https://www.youtube.com/channel/UCFLK2Bw4KIDwiKd9pN_tI7Q" target="_blank">YouTube</a> | 
+            <a href="https://app.hotmart.com/products/producer" target="_blank">Materiais Completos</a>
         </div>
     </div>
-
-    <script>
-        let scores = {
-            iniciante: 0,
-            estudante: 0,
-            revisor: 0,
-            simulado: 0,
-            corretor: 0,
-            especialista: 0,
-            aprovado: 0
-        };
-
-        function selectOption(questionId, value) {
-            const options = document.querySelectorAll(`#${questionId} .option`);
-            options.forEach(opt => opt.style.backgroundColor = '');
-            event.target.style.backgroundColor = '#007bff';
-            scores[value]++;
-        }
-
-        function nextQuestion(current) {
-            document.getElementById(`q${current}`).classList.remove('active');
-            if (current < 5) {
-                document.getElementById(`q${current + 1}`).classList.add('active');
-            }
-        }
-
-        function showResult() {
-            document.querySelector('.question.active').classList.remove('active');
-            const result = document.getElementById('result');
-            result.style.display = 'block';
-
-            // Encontra o estágio com mais pontos
-            let max = 0;
-            let winner = 'iniciante';
-
-            for (let key in scores) {
-                if (scores[key] > max) {
-                    max = scores[key];
-                    winner = key;
-                }
-            }
-
-            const titles = {
-                iniciante: '1. Iniciante',
-                estudante: '2. Estudante',
-                revisor: '3. Revisor',
-                simulado: '4. Simulado',
-                corretor: '5. Corretor',
-                especialista: '6. Especialista',
-                aprovado: '7. Aprovado'
-            };
-
-            const descriptions = {
-                iniciante: "Você está no início da jornada. O mais importante agora é começar. Crie uma rotina, escolha um conteúdo e comece hoje. O primeiro passo é o mais difícil, mas o mais importante.",
-                estudante: "Você já está estudando, mas ainda não consolidou. Foque em revisar os erros e criar um sistema de anotações. Evite o ciclo de 'estudar sem aplicar'.",
-                revisor: "Você está no caminho certo. Agora é hora de simular provas completas e analisar cada erro. A revisão é sua maior aliada.",
-                simulado: "Você já faz simulados e entende seus erros. Parabéns! Agora, pense como a banca: por que essa alternativa está errada?",
-                corretor: "Você pensa como um técnico. Já questiona os gabaritos e entende os padrões. Continue assim — você está perto do topo.",
-                especialista: "Você domina os padrões da CESPE, FCC e FGV. Sua técnica é sólida. Agora, mantenha a calma e evite erros por pressa.",
-                aprovado: "Você está prestes a ser aprovado — ou já é! Compartilhe sua jornada com quem está no estágio 1. Você é a prova de que é possível."
-            };
-
-            document.getElementById('resultTitle').innerText = `Você está no Estágio: ${titles[winner]}`;
-            document.getElementById('resultDesc').innerText = descriptions[winner];
-
-            // Links de compartilhamento
-            const text = `Descobri meu estágio no Mapa da Jornada do Concurseiro de TI: ${titles[winner]}. E você, em qual estágio está?`;
-            const url = 'https://maureliosiqueira.github.io/Simuladão-Interativo/mapa-da-jornada/';
-
-            document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-            document.getElementById('shareLinkedIn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
-        }
-    </script>
 </body>
 </html>
